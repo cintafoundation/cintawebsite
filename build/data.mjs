@@ -495,6 +495,41 @@ export const DONASI_BUKTI = [
   { name: 'jumat-berkah-30okt-dok-3', w: 480, h: 640, alt: 'Bapak bermotor tersenyum memegang paket makanan' }
 ];
 
+// 27 November 2026 — locked style like 30 Okt / 13 Nov / 14 Agu. Count
+// confirmed by the owner (7 Dec 2026): 13 paket. The menu is not confirmed,
+// so there is no menu line. Location
+// from the Drive folder "Jakarta Selatan - Mega Kuningan / 14. 27 November
+// 2026". Stills from that footage (SDR); a cleaning worker's name tape is
+// blurred, and a shot with a young child in frame is left out.
+export const jb27novArticle = {
+  layout: 'photo', locked: true, place: 'Mega Kuningan, Jakarta Selatan',
+  blocks: [
+    { isPhoto: true, frame: 'card', name: 'jumat-berkah-27nov-cover', w: 720, h: 900, maxW: '640px', eager: true,
+      alt: 'Seorang ibu lanjut usia tersenyum di warungnya saat menerima paket makanan dari relawan',
+      caption: 'Seorang ibu tersenyum dari balik warungnya saat paketnya diserahkan.' },
+    P('Jumat, 27 November 2026, Jumat Berkah kembali berkeliling di sekitar Mega Kuningan, Jakarta Selatan.'),
+    { isPhoto: true, frame: 'arch', name: 'jumat-berkah-27nov-kemas', w: 600, h: 750, maxW: '420px',
+      alt: 'Relawan mengemas paket makanan dan air mineral ke dalam kantong plastik',
+      caption: 'Paket disiapkan relawan sebelum berangkat.' },
+    { isAngka: true, value: '13', label: 'paket nasi kotak tersalurkan' },
+    P('Paket-paket itu sampai ke ibu pemilik warung, pedagang di gerobak gorengan, seorang bapak yang sedang mendorong gerobaknya, dan bapak-bapak yang sedang beristirahat di tepi jalan.'),
+    { isPhoto: true, frame: 'card', name: 'jumat-berkah-27nov-petugas', w: 600, h: 750, maxW: '460px',
+      alt: 'Petugas kebersihan lanjut usia berseragam biru memegang sapu di tepi jalan',
+      caption: 'Seorang petugas kebersihan yang kami temui di tepi jalan.' },
+    P('Jumat Berkah berjalan dua pekan sekali sejak Agustus 2025. Terima kasih untuk setiap nama yang ikut menitipkan rezekinya pekan ini. Sampai jumpa di Jumat Berkah berikutnya. Salam.')
+  ],
+  docs: [
+    { name: 'jumat-berkah-27nov-dok-1', w: 480, h: 640, alt: 'Isi paket makanan: nasi, lauk, sayur, kue, dan air mineral' },
+    { name: 'jumat-berkah-27nov-dok-2', w: 480, h: 640, alt: 'Relawan menata nasi kotak di meja sebelum dikemas' },
+    { name: 'jumat-berkah-27nov-dok-3', w: 480, h: 640, alt: 'Relawan memasukkan paket makanan ke dalam kantong plastik' },
+    { name: 'jumat-berkah-27nov-dok-4', w: 480, h: 640, alt: 'Relawan menyerahkan paket makanan kepada seorang bapak di depan warung' },
+    { name: 'jumat-berkah-27nov-dok-5', w: 480, h: 640, alt: 'Seorang bapak menerima paket makanan di depan sebuah bangunan' },
+    { name: 'jumat-berkah-27nov-dok-6', w: 480, h: 640, alt: 'Seorang bapak berkaus biru mendorong gerobaknya di tepi jalan' },
+    { name: 'jumat-berkah-27nov-dok-7', w: 480, h: 640, alt: 'Seorang bapak yang sedang beristirahat di tepi jalan menerima paket makanan' },
+    { name: 'jumat-berkah-27nov-dok-8', w: 480, h: 640, alt: 'Relawan menyerahkan paket makanan kepada seorang ibu di gerobak gorengan' }
+  ]
+};
+
 // ------------------------------------------------------------ report index
 // `url` null  => no standalone page (report still listed in the archive).
 // Ordered newest first, matching the source's date sort.
@@ -502,6 +537,20 @@ export const DONASI_BUKTI = [
 // entries that have one); leave it out while a report has no final count.
 
 export const REPORTS = [
+  {
+    slug: 'jumat-berkah-27-november-2026', url: '/laporan/jumat-berkah-27-november-2026',
+    date: '2026-11-27', category: 'Jumat Berkah', log: { lokasi: 'Mega Kuningan', jumlah: '13 paket' },
+    title: 'Lihat Laporan: Jumat Berkah 27 November 2026',
+    heading: 'Jumat Berkah Singgah di Warung, Gerobak, dan Tepi Jalan Mega Kuningan',
+    seoTitle: 'Jumat Berkah 27 November 2026 — Laporan | Cinta Foundation',
+    seoDescription: 'Laporan Jumat Berkah 27 November 2026: 13 paket nasi kotak dibagikan kepada pemilik warung, pedagang gerobak, dan pekerja di tepi jalan sekitar Mega Kuningan, Jakarta Selatan.',
+    preview: 'Laporan Jumat Berkah 27 November 2026: 13 paket nasi kotak dibagikan kepada pemilik warung, pedagang gerobak, dan pekerja di tepi jalan sekitar Mega Kuningan, Jakarta Selatan.',
+    image: 'jumat-berkah-27nov-og.jpg', ogImage: 'jumat-berkah-27nov-og.jpg', focus: 'center',
+    alt: 'Seorang ibu lanjut usia tersenyum di warungnya saat menerima paket makanan dari relawan',
+    full: true, article: 'jb27nov',
+    handover: { name: 'jumat-berkah-27nov-cover', w: 720, h: 900,
+      alt: 'Seorang ibu lanjut usia tersenyum di warungnya saat menerima paket makanan dari relawan' }
+  },
   {
     slug: 'jumat-berkah-13-november-2026', url: '/laporan/jumat-berkah-13-november-2026',
     date: '2026-11-13', category: 'Jumat Berkah', log: { lokasi: 'Mega Kuningan', jumlah: '13 paket' },
@@ -627,4 +676,4 @@ export const REPORTS = [
   }
 ];
 
-export const ARTICLES = { jb17: jbArticle, jb31: jb31Article, bb: bbArticle, jb28: jb28Article, jb18sep: jb18sepArticle, jb02okt: jb02oktArticle, jb16okt: jb16oktArticle, jb30okt: jb30oktArticle, jb13nov: jb13novArticle, jb14agu: jb14aguArticle };
+export const ARTICLES = { jb17: jbArticle, jb31: jb31Article, bb: bbArticle, jb28: jb28Article, jb18sep: jb18sepArticle, jb02okt: jb02oktArticle, jb16okt: jb16oktArticle, jb30okt: jb30oktArticle, jb13nov: jb13novArticle, jb14agu: jb14aguArticle, jb27nov: jb27novArticle };
