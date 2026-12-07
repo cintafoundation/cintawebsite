@@ -137,3 +137,19 @@ body.menu-open { overflow: hidden; }
   .lp-docs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .lp-docs .lp-card { border-radius: 16px; }
 }
+
+/* Homepage Jumat Berkah slideshow: crossfade inside the arch frame. */
+.jb-slides { position: relative; aspect-ratio: 4 / 3.4; border-radius: 200px 200px 28px 28px; overflow: hidden; border: 1px solid rgba(247,243,236,0.3); background: #4A182E; }
+.jb-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+.jb-slide.is-on { opacity: 1; }
+.jb-slide img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); transition: transform 6s ease-out; }
+.jb-slide.is-on img { transform: scale(1); }
+.jb-dots { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px 8px; border-radius: 999px; background: rgba(42,24,32,0.38); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.jb-dot { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.jb-dot::after { content: ''; width: 7px; height: 7px; border-radius: 999px; background: rgba(247,243,236,0.5); transition: width 0.3s ease, background 0.3s ease; }
+.jb-dot.is-on::after { width: 18px; background: #F7F3EC; }
+.jb-dot:focus-visible { outline: 2px solid #C8A063; outline-offset: 1px; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) {
+  .jb-slide, .jb-slide img { transition: none; }
+  .jb-slide img { transform: none; }
+}

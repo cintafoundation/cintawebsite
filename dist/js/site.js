@@ -103,4 +103,44 @@
       });
     });
   })();
+  /* ------------------------------------------ Jumat Berkah slideshow */
+  (function () {
+    var box = $('[data-jb-slides]');
+    if (!box) return;
+    var slides = $$('.jb-slide', box);
+    var dots = $$('[data-jb-dot]', box);
+    if (slides.length < 2) return;
+    var i = 0, timer = null, paused = false, visible = false;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) {
+        s.classList.toggle('is-on', k === i);
+        s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+      });
+      dots.forEach(function (d, k) {
+        d.classList.toggle('is-on', k === i);
+        if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function start() {
+      stop();
+      // No autoplay for reduced motion, while hovered or focused, off-screen, or in a hidden tab.
+      if (still || paused || !visible || document.hidden) return;
+      timer = setInterval(function () { show(i + 1); }, 4500);
+    }
+    dots.forEach(function (d) {
+      d.addEventListener('click', function () { show(Number(d.getAttribute('data-jb-dot'))); start(); });
+    });
+    box.addEventListener('mouseenter', function () { paused = true; stop(); });
+    box.addEventListener('mouseleave', function () { paused = false; start(); });
+    box.addEventListener('focusin', function () { paused = true; stop(); });
+    box.addEventListener('focusout', function () { paused = false; start(); });
+    document.addEventListener('visibilitychange', start);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; start(); }, { threshold: 0.3 }).observe(box);
+    } else { visible = true; start(); }
+  })();
 })();

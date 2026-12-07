@@ -92,6 +92,21 @@ export const HERO = {
   ]
 };
 
+// Homepage "Program Rutin · Jumat Berkah" slideshow: outdoor handover moments
+// from the 30 Okt, 13 Nov and 14 Agu 2026 footage, cropped to the arch frame
+// (4 / 3.4). Name tapes and plates blurred at the source.
+export const JB_SLIDES = [
+  { name: 'jb-slide-01', alt: 'Seorang ibu bersepeda tersenyum menerima paket makanan dari relawan' },
+  { name: 'jb-slide-02', alt: 'Relawan mengacungkan jempol di samping pengemudi ojek daring yang memegang paket makanan' },
+  { name: 'jb-slide-03', alt: 'Seorang pengamen tersenyum memegang gitar dan paket makanan' },
+  { name: 'jb-slide-04', alt: 'Juru parkir berompi oranye tersenyum menerima paket makanan dari relawan' },
+  { name: 'jb-slide-05', alt: 'Relawan menyerahkan paket makanan kepada pedagang keliling di tepi jalan' },
+  { name: 'jb-slide-06', alt: 'Bapak bermotor tersenyum memegang paket makanan' },
+  { name: 'jb-slide-07', alt: 'Pengemudi ojek daring berjaket hijau tersenyum saat menerima paket makanan' },
+  { name: 'jb-slide-08', alt: 'Petugas kebersihan tersenyum memegang paket makanan di trotoar' },
+  { name: 'jb-slide-09', alt: 'Relawan menyerahkan paket makanan kepada pekerja yang sedang mengecat tembok' }
+];
+
 // Pilihan Titip Cinta: one card per entry on /titip-cinta. Add a row to open a
 // new program. `category` must match a REPORTS category; the newest report in
 // it supplies the card's "terakhir disalurkan" date. `image` is the card's
@@ -468,6 +483,18 @@ export const jb14aguArticle = {
   ]
 };
 
+// Proof-of-distribution photos on /donasi/jumat-berkah ("Dari tangan ke
+// tangan"): smiles and handovers from recent reports. Reuses report assets.
+export const DONASI_BUKTI = [
+  // Outdoor street moments only (no indoor, warung or minimarket shots).
+  { name: 'jumat-berkah-14agu-dok-5', w: 480, h: 640, alt: 'Juru parkir berompi oranye tersenyum menerima paket makanan dari relawan' },
+  { name: 'jumat-berkah-30okt-dok-7', w: 480, h: 640, alt: 'Penjual pikulan menerima paket makanan dari relawan' },
+  { name: 'jumat-berkah-30okt-cover', w: 720, h: 900, alt: 'Seorang ibu bersepeda tersenyum menerima paket makanan dari relawan' },
+  { name: 'jumat-berkah-14agu-cover', w: 720, h: 900, alt: 'Relawan mengacungkan jempol di samping pengemudi ojek daring yang memegang paket makanan' },
+  { name: 'jumat-berkah-13nov-dok-4', w: 480, h: 640, alt: 'Petugas kebersihan tersenyum memegang paket makanan di trotoar' },
+  { name: 'jumat-berkah-30okt-dok-3', w: 480, h: 640, alt: 'Bapak bermotor tersenyum memegang paket makanan' }
+];
+
 // ------------------------------------------------------------ report index
 // `url` null  => no standalone page (report still listed in the archive).
 // Ordered newest first, matching the source's date sort.
@@ -485,7 +512,11 @@ export const REPORTS = [
     preview: 'Laporan Jumat Berkah 13 November 2026: 13 paket nasi kotak dibagikan kepada petugas kebersihan, pedagang keliling, pengamen, dan sopir galon di sekitar Mega Kuningan, Jakarta Selatan.',
     image: 'jumat-berkah-13nov-og.jpg', ogImage: 'jumat-berkah-13nov-og.jpg', focus: 'center',
     alt: 'Seorang pengamen bertopi tersenyum memegang gitar dan paket makanan di depan pagar',
-    full: true, article: 'jb13nov'
+    full: true, article: 'jb13nov',
+    // Handover shown as "Penyaluran terakhir" on /donasi/jumat-berkah; the newest
+    // report that has one is used.
+    handover: { name: 'jumat-berkah-13nov-penyerahan-jalan', w: 720, h: 900,
+      alt: 'Relawan menyerahkan paket makanan kepada pedagang keliling di samping gerobaknya di tepi jalan' }
   },
   {
     slug: 'jumat-berkah-30-oktober-2026', url: '/laporan/jumat-berkah-30-oktober-2026',

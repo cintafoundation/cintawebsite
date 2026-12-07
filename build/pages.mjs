@@ -5,7 +5,7 @@ import { esc } from './chrome.mjs';
 import {
   PILLARS, FRAMEWORK, PROGRAM_ARCHIVE, MISSIONS, FAQS,
   TITIP_PROGRAMS,
-  LAP_FILTERS, REPORTS, ARTICLES, HERO
+  LAP_FILTERS, REPORTS, ARTICLES, HERO, DONASI_BUKTI, JB_SLIDES
 } from './data.mjs';
 
 const A = (name) => `/assets/${name}`;
@@ -31,6 +31,13 @@ const FILTER_BASE = "font-family: 'Poppins', sans-serif; font-size: 13.5px; lett
 /* ================================================================ BERANDA */
 
 export function beranda() {
+  // Jumat Berkah slideshow: crossfade between handover moments (site.js).
+  const jbSlides = JB_SLIDES.map((s, i) =>
+    `<picture class="jb-slide${i ? '' : ' is-on'}" aria-hidden="${i ? 'true' : 'false'}"><source srcset="${A(s.name + '.webp')}" type="image/webp"><img src="${A(s.name + '.jpg')}" alt="${esc(s.alt)}" width="960" height="816" loading="lazy" decoding="async"></picture>`
+  ).join('\n              ');
+  const jbDots = JB_SLIDES.map((s, i) =>
+    `<button type="button" class="jb-dot${i ? '' : ' is-on'}" data-jb-dot="${i}" aria-label="Foto ${i + 1} dari ${JB_SLIDES.length}"${i ? '' : ' aria-current="true"'}></button>`
+  ).join('\n                ');
   const heroCards = HERO.cards.map((c, i) =>
     `<figure class="hero-card hero-card--${i + 1}"><img src="${A(c.image)}" alt="${esc(c.alt)}"${dim(c.image)} decoding="async"></figure>`
   ).join('\n            ');
@@ -130,11 +137,11 @@ export function beranda() {
                 <a class="as-btn hv-blush" href="/donasi/jumat-berkah" style="font-family: 'Poppins', sans-serif; font-size: 14.5px; font-weight: 500; color: #5E1F39; background: #F7F3EC; border: 0; padding: 16px 34px; border-radius: 999px; cursor: pointer; letter-spacing: 0.03em; transition: background 0.2s ease;">Dukung Kegiatan</a>
               </div>
             </div>
-            <div style="aspect-ratio: 4 / 3.4; border-radius: 200px 200px 28px 28px; overflow: hidden; border: 1px solid rgba(247,243,236,0.3);">
-              <picture style="display: block; width: 100%; height: 100%;">
-                <source srcset="${A('jumat-berkah-1.webp')}" type="image/webp">
-                <img src="${A('jumat-berkah-1.jpg')}" alt="Relawan Cinta Foundation menyerahkan paket makanan kepada seorang pekerja di tepi jalan"${dim('jumat-berkah-1.jpg')} loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: cover; object-position: center 32%; display: block;">
-              </picture>
+            <div class="jb-slides" data-jb-slides role="region" aria-roledescription="carousel" aria-label="Kompilasi momen berbagi Jumat Berkah">
+              ${jbSlides}
+              <div class="jb-dots" role="group" aria-label="Pilih foto">
+                ${jbDots}
+              </div>
             </div>
           </div>
         </div>
@@ -804,6 +811,29 @@ const MAILTO_BUKTI = 'mailto:admin@cintafoundation.org?subject=' +
   encodeURIComponent('Nama (atau Hamba Allah):\nNominal:\nTanggal transfer:\n\n(lampirkan screenshot bukti transfer)');
 
 export function donasiJumatBerkah() {
+  // Proof of distribution, in the locked report style: the newest handover
+  // first ("Penyaluran terakhir"), then a grid of smiles and handovers.
+  const last = REPORTS.find((r) => r.handover);
+  const pic = (ph, w, h, eager) => `<picture class="lp-card"><source srcset="${A(ph.name + '.webp')}" type="image/webp"><img src="${A(ph.name + '.jpg')}" alt="${esc(ph.alt)}" width="${w}" height="${h}"${eager ? '' : ' loading="lazy"'} decoding="async"></picture>`;
+  const lastCard = last ? `
+          <a class="dl-bukti-last" href="${last.url}">
+            ${pic(last.handover, last.handover.w, last.handover.h)}
+            <span class="dl-bukti-meta">
+              <span class="dl-bukti-label">Penyaluran terakhir</span>
+              <strong>${esc(tanggalID(last.date))}</strong>
+              ${last.log ? `<span>${esc(last.log.jumlah)} · ${esc(last.log.lokasi)}</span>` : ''}
+              <span class="dl-bukti-link">Lihat laporannya →</span>
+            </span>
+          </a>` : '';
+  const bukti = `
+        <div class="dl-bukti">
+          <div class="dl-kicker">Bukti penyaluran</div>
+          <h2>Dari tangan <span class="lp-gold">ke tangan</span></h2>${lastCard}
+          <div class="lp-docs dl-bukti-grid">
+            ${DONASI_BUKTI.map((ph) => pic(ph, ph.w, ph.h)).join('\n            ')}
+          </div>
+        </div>
+`;
   const catatan = REPORTS.filter((r) => r.category === 'Jumat Berkah' && r.log).slice(0, 3)
     .map((r) => `<li><span>${esc(tanggalID(r.date))} · ${esc(r.log.lokasi)}</span><b>${esc(r.log.jumlah)}</b></li>`)
     .join('\n          ');
@@ -835,6 +865,7 @@ export function donasiJumatBerkah() {
           <p>tempat niat baik bertemu dengan kebutuhan nyata, dan tempat berbagi menjadi lebih dekat, lebih bermakna.</p>
         </div>
 
+${bukti}
         <p class="dl-cta-lead">Bantu wujudkan Jumat yang penuh berkah dan kenyang.</p>
         <p>Klik tombol donasi di bawah dan sebarkan halaman ini agar lebih banyak yang tergerak.</p>
       </section>

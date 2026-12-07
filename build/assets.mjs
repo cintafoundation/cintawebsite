@@ -19,8 +19,9 @@ const PHOTO_PNGS = new Set(['jumat-berkah-1.png', 'jumat-berkah-2.png']);
 // with fixed filenames. Copied byte-for-byte: re-encoding would only lose
 // quality, and the 1447px landscapes and 1608px collages would trip the
 // resize cap below. Matches every dated report pack (jumat-berkah-28agu-,
-// -18sep-, -02okt-, ...) but not the older jumat-berkah-1/2.png.
-const PREOPTIMISED = /^jumat-berkah-\d{2}[a-z]{3}-/;
+// -18sep-, -02okt-, ...) but not the older jumat-berkah-1/2.png. Also the
+// homepage Jumat Berkah slideshow frames (jb-slide-01 ...), made the same way.
+const PREOPTIMISED = /^(jumat-berkah-\d{2}[a-z]{3}-|jb-slide-\d{2}\.)/;
 
 // Keep as PNG for transparency.
 const KEEP_PNG = new Set(['logo-cream.png', 'logo-wine.png']);
