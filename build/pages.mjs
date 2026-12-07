@@ -866,8 +866,8 @@ export function donasiJumatBerkah() {
         </div>
 
 ${bukti}
-        <p class="dl-cta-lead">Bantu wujudkan Jumat yang penuh berkah dan kenyang.</p>
-        <p>Klik tombol donasi di bawah dan sebarkan halaman ini agar lebih banyak yang tergerak.</p>
+        <p class="dl-cta-lead">Satu bungkus nasi darimu, satu jeda hangat di tengah kerja mereka.</p>
+        <p>Pilih cara berdonasi di bawah, lalu bagikan halaman ini ke orang terdekatmu.</p>
       </section>
 
       <section class="dl-donate" id="donasi" aria-labelledby="donasi-judul">
