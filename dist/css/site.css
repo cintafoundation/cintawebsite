@@ -153,3 +153,61 @@ body.menu-open { overflow: hidden; }
   .jb-slide, .jb-slide img { transition: none; }
   .jb-slide img { transform: none; }
 }
+
+
+/* Donation campaign details (Titip Cinta: Kitabisa option): source line, amount, bar, meta. */
+.tc-src { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 12.5px; color: #6A4A57; }
+.tc-src img { width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0; object-fit: contain; }
+.tc-num { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; margin-top: 2px; }
+.tc-num strong { font-family: 'Lora', serif; font-weight: 600; font-size: 26px; line-height: 1.1; color: #5E1F39; font-variant-numeric: tabular-nums; }
+.tc-num span { font-size: 13px; color: #8A6A74; }
+.tc-bar { height: 6px; margin-top: 2px; border-radius: 999px; background: rgba(123,47,77,0.1); overflow: hidden; }
+.tc-bar span { display: block; height: 100%; border-radius: inherit; background: #7B2F4D; }
+.tc-meta { display: flex; align-items: center; gap: 7px; font-size: 13px; color: #74656A; }
+.tc-dot { width: 7px; height: 7px; border-radius: 50%; background: #3F8F5A; box-shadow: 0 0 0 3px rgba(63,143,90,0.15); flex-shrink: 0; }
+
+/* Donation Tracker (homepage) + Rincian Penggunaan Dana (/laporan-donasi). */
+.dt { padding: clamp(72px, 9vw, 112px) 20px 0; }
+.dt-wrap { max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+.dt h2, .ld h1, .ld h2 { font-family: 'Lora', serif; font-weight: 500; color: #5E1F39; margin: 0; letter-spacing: -0.01em; }
+.dt h2 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.12; }
+
+.ld { padding: clamp(56px, 7vw, 88px) 20px clamp(72px, 9vw, 110px); }
+.ld-wrap { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.ld-back { align-self: flex-start; font-size: 13.5px; color: #7B2F4D; text-decoration: none; }
+.ld h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; text-wrap: balance; }
+.ld-intro { margin: 0; max-width: 640px; font-weight: 300; font-size: 16px; line-height: 1.8; color: #2A1820; text-wrap: pretty; }
+.ld h2 { margin-top: 28px; font-size: clamp(24px, 3vw, 30px); }
+.ld-card { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px; border-radius: 20px; background: #FFFDF9;
+  box-shadow: 0 0 0 1px oklch(0 0 0 / 0.06), 0 1px 2px -1px oklch(0 0 0 / 0.06), 0 10px 26px -16px rgba(94,31,57,0.22); }
+.ld-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.ld-date { font-size: 13px; font-weight: 500; color: #A0793F; }
+.ld-amt { font-family: 'Lora', serif; font-weight: 600; font-size: 24px; color: #5E1F39; font-variant-numeric: tabular-nums; }
+.ld-what { margin: 0; font-size: 15px; line-height: 1.7; color: #2A1820; }
+.ld-what a, .ld-link { color: #7B2F4D; font-weight: 500; text-underline-offset: 3px; }
+.ld-note { margin: 0; font-size: 14px; line-height: 1.7; color: #6A4A57; }
+.ld-sub { margin-top: 6px; font-size: 12.5px; font-weight: 500; color: #74656A; }
+.ld-plan { list-style: none; margin: 4px 0 0; padding: 0; }
+.ld-plan li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid rgba(200,160,99,0.35); font-size: 14.5px; color: #2A1820; }
+.ld-plan b { font-weight: 600; color: #5E1F39; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ld-proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; }
+.ld-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.ld-thumb { display: block; width: 104px; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: #F3E4E8; }
+.ld-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
+.ld-empty { padding: 20px 22px; border-radius: 20px; border: 1px dashed rgba(160,121,63,0.55); font-size: 14.5px; line-height: 1.7; color: #6A4A57; background: rgba(247,243,236,0.6); }
+.ds { max-width: 640px; width: 100%; padding: 8px 26px 22px; border-radius: 22px; background: #FFFDF9;
+  box-shadow: 0 0 0 1px oklch(0 0 0 / 0.06), 0 1px 2px -1px oklch(0 0 0 / 0.06), 0 12px 30px -18px rgba(94,31,57,0.28); }
+.ds-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px dashed rgba(160,121,63,0.4); }
+.ds-label { display: flex; flex-direction: column; gap: 3px; font-size: 15px; font-weight: 500; color: #2A1820; }
+.ds-label small { font-size: 12.5px; font-weight: 400; color: #8A6A74; }
+.ds-label a { color: #7B2F4D; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.ds-label a:focus-visible { outline: 2px solid #C8A063; outline-offset: 2px; border-radius: 3px; }
+.ds-row b { font-family: 'Lora', serif; font-weight: 600; font-size: 20px; color: #5E1F39; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ds-total { border-bottom: 0; border-top: 2px solid #5E1F39; margin-top: 6px; padding-bottom: 6px; }
+.ds-total .ds-label { font-family: 'Lora', serif; font-size: 18px; font-weight: 600; color: #5E1F39; }
+.ds-total .ds-label small { font-family: 'Poppins', sans-serif; }
+.ds-total b { font-size: 26px; }
+.ds-note { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid rgba(200,160,99,0.35); font-size: 12.5px; line-height: 1.6; color: #74656A; }
+.ld-bukti { display: block; max-width: 560px; border-radius: 12px; overflow: hidden; }
+.ld-bukti img { display: block; width: 100%; height: auto; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
+.ld-bukti:focus-visible { outline: 2px solid #C8A063; outline-offset: 3px; }

@@ -107,6 +107,57 @@ export const JB_SLIDES = [
   { name: 'jb-slide-09', alt: 'Relawan menyerahkan paket makanan kepada pekerja yang sedang mengecat tembok' }
 ];
 
+// Homepage "Transparansi Donasi". Figures are copied by hand from the source
+// on `perTanggal` (Kitabisa blocks automated reads), so update them here and
+// rebuild. null = not confirmed yet: the page shows a "menunggu data" gap
+// instead of a number. Amounts are in rupiah.
+export const DONASI_KAMPANYE = [
+  { key: 'kitabisa-seporsi', kanal: 'Kitabisa', status: 'berjalan',
+    title: 'Jumat Berkah: Seporsi Nasi, Sepenuh Berkah',
+    url: 'https://kitabisa.com/campaign/jumatberkahcintafoundation',
+    image: { name: 'kampanye-kitabisa-seporsi-nasi', alt: 'Banner galang dana Jumat Berkah: Seporsi Nasi, Sepenuh Berkah' },
+    terkumpul: 3017000, target: 20000000, donatur: 25, perTanggal: '2026-12-11',
+    note: 'Dana dicairkan bertahap untuk Jumat Berkah berikutnya.' },
+  { key: 'kitabisa-satu-nasi', kanal: 'Kitabisa', status: 'selesai',
+    title: 'Jumat Berkah: Satu Nasi, Jadi Pahala Jariyah',
+    url: 'https://kitabisa.com/campaign/berbagicintajumatberkah',
+    image: { name: 'kampanye-kitabisa-satu-nasi', alt: 'Banner galang dana Jumat Berkah: Satu Nasi, Jadi Pahala Jariyah' },
+    terkumpul: 1150000, target: 10000000, donatur: 16, perTanggal: '2026-12-11',
+    dicairkan: '2026-12-10',
+    note: 'Galang dana sudah berakhir. Dana bersih Rp1.064.500 dicairkan seluruhnya pada 10 Desember 2026.' }
+];
+
+// Laporan Donasi publishing rule: figures are recorded once a day at this time.
+// The note on the site reads "Catatan per <hari>, <perTanggal>, pukul <jam>".
+export const DONASI_CATATAN = { jam: '17.00 WIB' };
+
+// Where disbursed money went, newest first. Text and figures from the
+// disbursement notice on Kitabisa (10 Des 2026). `rincian` is the stated plan;
+// add `laporan` links as each Jumat Berkah it pays for is published.
+// `keluar`: actual spending from this disbursement, oldest first. Each entry is
+// shown on /laporan-donasi with its proof; the homepage tracker sums them:
+//   { tanggal: '2026-12-11', item: 'Nasi kotak & air mineral, Jumat Berkah 11 Desember 2026 (13 paket)',
+//     jumlah: 299000,
+//     nota: [{ name: 'nota-jb-11des-1', alt: 'Nota pembelian nasi kotak dari warung' }],   // src-assets/<name>.jpg
+//     penyerahan: { name: 'jumat-berkah-11des-cover', alt: 'Relawan menyerahkan paket ...' },
+//     laporan: '/laporan/jumat-berkah-11-desember-2026' }
+export const DONASI_ALUR = [
+  { tanggal: '2026-12-10', dari: 'Kitabisa · Jumat Berkah: Satu Nasi, Jadi Pahala Jariyah',
+    url: 'https://kitabisa.com/campaign/berbagicintajumatberkah/pencairan-dana',
+    jumlah: 1064500,
+    ringkas: 'Total donasi terkumpul Rp1.150.000. Dana yang dicairkan Rp1.064.500, sesuai catatan pencairan di halaman Kitabisa.',
+    // Proof of the disbursement (src-assets/<name>.jpg), shown under "Bukti pencairan".
+    bukti: [{ name: 'bukti-pencairan-kitabisa-10des',
+      alt: 'Pesan dari Kitabisa: pencairan donasi Rp1.064.500 berhasil ke rekening BJB 1122888820201 a.n. Yayasan Cinta Negri Persada' }],
+    rincian: [
+      { item: '3× Jumat Berkah Desember 2026 (39 paket, Rp23.000 per paket nasi + air minum)', jumlah: 900000 },
+      { item: 'Biaya pengelolaan & transport relawan (5%)', jumlah: 53000 },
+      { item: 'Sisa untuk Jumat Berkah berikutnya', jumlah: 111500 }
+    ],
+    keluar: [],
+    laporan: '/laporan' }
+];
+
 // Pilihan Titip Cinta: one card per entry on /titip-cinta. Add a row to open a
 // new program. `category` must match a REPORTS category; the newest report in
 // it supplies the card's "terakhir disalurkan" date. `image` is the card's

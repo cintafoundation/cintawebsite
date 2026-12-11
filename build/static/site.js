@@ -64,20 +64,21 @@
 
   /* ------------------------------------------------ copy the account number */
   (function () {
-    var btn = $('[data-copy-rek]');
-    if (!btn) return;
-    var idle = btn.textContent;
-    var timer;
-    btn.addEventListener('click', function () {
-      var done = function () {
-        btn.textContent = 'Nomor tersalin';
-        clearTimeout(timer);
-        timer = setTimeout(function () { btn.textContent = idle; }, 2200);
-      };
-      var n = btn.getAttribute('data-copy-rek');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(n).then(done, done);
-      } else { done(); }
+    // Every "Salin nomor rekening" button (donation panel, Laporan Donasi card).
+    $$('[data-copy-rek]').forEach(function (btn) {
+      var idle = btn.textContent;
+      var timer;
+      btn.addEventListener('click', function () {
+        var done = function () {
+          btn.textContent = 'Nomor tersalin';
+          clearTimeout(timer);
+          timer = setTimeout(function () { btn.textContent = idle; }, 2200);
+        };
+        var n = btn.getAttribute('data-copy-rek');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(n).then(done, done);
+        } else { done(); }
+      });
     });
   })();
 

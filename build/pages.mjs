@@ -5,7 +5,7 @@ import { esc } from './chrome.mjs';
 import {
   PILLARS, FRAMEWORK, PROGRAM_ARCHIVE, MISSIONS, FAQS,
   TITIP_PROGRAMS,
-  LAP_FILTERS, REPORTS, ARTICLES, HERO, DONASI_BUKTI, JB_SLIDES
+  LAP_FILTERS, REPORTS, ARTICLES, HERO, DONASI_BUKTI, JB_SLIDES, DONASI_KAMPANYE, DONASI_ALUR, DONASI_CATATAN
 } from './data.mjs';
 
 const A = (name) => `/assets/${name}`;
@@ -18,6 +18,43 @@ const dim = (name) => {
 const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 // '2026-10-16' -> '16 Oktober 2026'
 const tanggalID = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${BULAN[m - 1]} ${y}`; };
+// '2026-12-10' -> '10 Des 2026' (compact lines such as card meta)
+const rupiah = (n) => 'Rp' + n.toLocaleString('id-ID');
+// Donation Tracker figures: Kitabisa totals (dated snapshot) and what was
+// disbursed, spent and is left, summed from DONASI_KAMPANYE / DONASI_ALUR.
+function donasiAngka() {
+  const sum = (xs) => xs.reduce((n, x) => n + x, 0);
+  const kb = DONASI_KAMPANYE.filter((k) => k.terkumpul != null);
+  const cair = DONASI_ALUR.filter((a) => a.jumlah != null);
+  const keluar = DONASI_ALUR.flatMap((a) => a.keluar || []);
+  const dicairkan = sum(cair.map((a) => a.jumlah));
+  const digunakan = sum(keluar.map((k) => k.jumlah));
+  return {
+    terkumpul: sum(kb.map((k) => k.terkumpul)),
+    donasi: sum(kb.filter((k) => k.donatur != null).map((k) => k.donatur)),
+    perTanggal: kb.map((k) => k.perTanggal).filter(Boolean).sort().pop(),
+    dicairkan, digunakan, saldo: dicairkan - digunakan,
+    tglCair: cair.map((a) => a.tanggal).sort().pop(),
+    nKeluar: keluar.length
+  };
+}
+const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+// '2026-12-11' -> 'Jumat, 11 Desember 2026'
+const hariTanggal = (iso) => { const [y, m, dd] = iso.split('-').map(Number); return `${HARI[new Date(Date.UTC(y, m - 1, dd)).getUTCDay()]}, ${tanggalID(iso)}`; };
+// One statement card: line items, then Saldo as the total, then the dated note.
+// `linkUsed` turns "Dana digunakan" into a link to /laporan-donasi.
+function ringkasanDonasi(linkUsed) {
+  const a = donasiAngka();
+  const row = (label, sub, value) => `<div class="ds-row"><span class="ds-label">${label}${sub ? `<small>${sub}</small>` : ''}</span><b>${value}</b></div>`;
+  return `<div class="ds">
+            ${row('Donasi terkumpul', `${a.donasi} donasi lewat Kitabisa`, rupiah(a.terkumpul))}
+            ${row('Dana dicairkan', a.tglCair ? `Terakhir ${esc(tanggalPendek(a.tglCair))}` : 'Belum ada pencairan', rupiah(a.dicairkan))}
+            ${row('Dana digunakan', linkUsed ? '<a href="/laporan-donasi">Lihat rincian &amp; bukti →</a>' : (a.nKeluar ? `${a.nKeluar} pengeluaran tercatat` : 'Belum ada pengeluaran'), rupiah(a.digunakan))}
+            <div class="ds-row ds-total"><span class="ds-label">Saldo<small>Dana dicairkan yang belum digunakan</small></span><b>${rupiah(a.saldo)}</b></div>
+            <p class="ds-note">Catatan per ${esc(hariTanggal(a.perTanggal))}, pukul ${esc(DONASI_CATATAN.jam)}. Diperbarui setiap hari pukul ${esc(DONASI_CATATAN.jam)}.</p>
+          </div>`;
+}
+const tanggalPendek = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${BULAN[m - 1].slice(0, 3)} ${y}`; };
 
 const CARD_BASE = 'border-radius: 22px; padding: 32px 26px 36px; display: flex; flex-direction: column; gap: 14px; cursor: pointer; text-align: left; transition: transform 0.3s ease, box-shadow 0.3s ease; text-decoration: none;';
 // Pillar numerals. Heritage Gold reads well on the Deep Wine card (5.01:1) but
@@ -31,6 +68,7 @@ const FILTER_BASE = "font-family: 'Poppins', sans-serif; font-size: 13.5px; lett
 /* ================================================================ BERANDA */
 
 export function beranda() {
+  // "Transparansi Donasi": one card per donation channel, then where the money went.
   // Jumat Berkah slideshow: crossfade between handover moments (site.js).
   const jbSlides = JB_SLIDES.map((s, i) =>
     `<picture class="jb-slide${i ? '' : ' is-on'}" aria-hidden="${i ? 'true' : 'false'}"><source srcset="${A(s.name + '.webp')}" type="image/webp"><img src="${A(s.name + '.jpg')}" alt="${esc(s.alt)}" width="960" height="816" loading="lazy" decoding="async"></picture>`
@@ -144,6 +182,14 @@ export function beranda() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- Donation Tracker -->
+      <section class="dt" aria-labelledby="dt-judul">
+        <div class="dt-wrap">
+          <h2 id="dt-judul">Laporan Donasi</h2>
+          ${ringkasanDonasi(true)}
         </div>
       </section>
 
@@ -486,6 +532,28 @@ export function titip() {
             </article>`;
   }).join('\n            ');
 
+  // The same program through Kitabisa: ongoing campaigns only (an ended one is
+  // not an option to donate to). Figures are a dated snapshot from DONASI_KAMPANYE.
+  const rp = (n) => 'Rp' + n.toLocaleString('id-ID');
+  const kitabisaCards = DONASI_KAMPANYE.filter((k) => k.kanal === 'Kitabisa' && k.status === 'berjalan').map((k) => {
+    const pct = k.terkumpul != null && k.target ? Math.min(100, Math.round(k.terkumpul / k.target * 100)) : null;
+    const webp = k.image.name + '.webp';
+    const meta = [k.donatur != null ? `${k.donatur} donatur` : null, pct != null ? `${pct}% dari target` : null, k.perTanggal ? `per ${tanggalPendek(k.perTanggal)}` : null].filter(Boolean).join(' · ');
+    return `<article style="background: rgba(247,243,236,0.9); border: 1px solid rgba(200,160,99,0.45); border-radius: 28px; padding: clamp(18px, 2.4vw, 26px); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(20px, 3vw, 36px); align-items: center;">
+              <picture style="display: block; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #F3E4E8;">${manifest[webp] ? `<source srcset="${A(webp)}" type="image/webp">` : ''}<img src="${A(k.image.name + '.jpg')}" alt="${esc(k.image.alt)}"${dim(k.image.name + '.jpg')} loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: cover; display: block; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;"></picture>
+              <div style="display: flex; flex-direction: column; gap: 12px; padding: clamp(4px, 1vw, 12px) 0;">
+                <span class="tc-src"><img src="${A('logo-kitabisa.png')}" alt=""${dim('logo-kitabisa.png')} loading="lazy" decoding="async">Halaman donasi melalui Kitabisa</span>
+                <h3 style="font-family: 'Lora', serif; font-weight: 600; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.2; letter-spacing: -0.01em; color: #5E1F39; margin: 0; text-wrap: balance;">${esc(k.title)}</h3>
+                ${k.terkumpul != null ? `<div class="tc-num"><strong>${rp(k.terkumpul)}</strong>${k.target ? `<span>terkumpul dari ${rp(k.target)}</span>` : ''}</div>` : ''}
+                ${pct != null ? `<div class="tc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${pct}% dari target"><span style="width: ${pct}%;"></span></div>` : ''}
+                ${meta ? `<div class="tc-meta"><span class="tc-dot" aria-hidden="true"></span>${esc(meta)}</div>` : ''}
+                <div style="margin-top: 6px;">
+                  <a class="as-btn hv-deep" href="${esc(k.url)}" target="_blank" rel="noopener noreferrer" style="display: inline-block; font-family: 'Poppins', sans-serif; font-size: 14.5px; font-weight: 500; color: #F7F3EC; background: #7B2F4D; border: 0; padding: 15px 34px; border-radius: 999px; letter-spacing: 0.03em; text-decoration: none; transition: background 0.2s ease;">Donasi di Kitabisa →</a>
+                </div>
+              </div>
+            </article>`;
+  }).join('\n            ');
+
   return `
     <main style="flex: 1;">
 
@@ -508,6 +576,7 @@ export function titip() {
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px;">
             ${cards}
+            ${kitabisaCards}
           </div>
         </div>
       </section>
@@ -520,6 +589,53 @@ export function titip() {
         </div>
       </section>
 
+    </main>
+`;
+}
+
+/* =========================================================== LAPORAN DONASI */
+// Every disbursement and every use of funds, with receipts and handover proof.
+
+export function laporanDonasi() {
+  const pic = (ph, cls) => `<a class="${cls}" href="${A(ph.name + '.jpg')}" target="_blank" rel="noopener"><img src="${A(ph.name + '.jpg')}" alt="${esc(ph.alt)}"${dim(ph.name + '.jpg')} loading="lazy" decoding="async"></a>`;
+  const pencairan = DONASI_ALUR.map((a) => `<article class="ld-card">
+            <div class="ld-row"><span class="ld-date">${esc(tanggalID(a.tanggal))}</span><strong class="ld-amt">${rupiah(a.jumlah)}</strong></div>
+            <p class="ld-what">Dicairkan dari ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.dari)}</a>` : esc(a.dari)}</p>
+            ${a.ringkas ? `<p class="ld-note">${esc(a.ringkas)}</p>` : ''}${a.bukti && a.bukti.length ? `
+            <div class="ld-sub">Bukti pencairan</div>
+            ${a.bukti.map((b) => `<a class="ld-bukti" href="${A(b.name + '.jpg')}" target="_blank" rel="noopener"><img src="${A(b.name + '.jpg')}" alt="${esc(b.alt)}"${dim(b.name + '.jpg')} loading="lazy" decoding="async"></a>`).join('\n            ')}` : ''}${a.rincian ? `
+            <div class="ld-sub">Rencana penggunaan</div>
+            <ul class="ld-plan">
+              ${a.rincian.map((r) => `<li><span>${esc(r.item)}</span><b>${rupiah(r.jumlah)}</b></li>`).join('\n              ')}
+            </ul>` : ''}
+          </article>`).join('\n          ');
+  const keluar = DONASI_ALUR.flatMap((a) => a.keluar || []).sort((x, y) => (x.tanggal < y.tanggal ? 1 : -1));
+  const penggunaan = keluar.length ? keluar.map((k) => `<article class="ld-card">
+            <div class="ld-row"><span class="ld-date">${esc(tanggalID(k.tanggal))}</span><strong class="ld-amt">${rupiah(k.jumlah)}</strong></div>
+            <p class="ld-what">${esc(k.item)}</p>
+            <div class="ld-proof">
+              ${k.nota && k.nota.length ? `<div><div class="ld-sub">Nota pembelian</div><div class="ld-thumbs">${k.nota.map((n) => pic(n, 'ld-thumb')).join('')}</div></div>` : ''}
+              ${k.penyerahan ? `<div><div class="ld-sub">Bukti penyerahan</div><div class="ld-thumbs">${pic(k.penyerahan, 'ld-thumb')}</div></div>` : ''}
+            </div>
+            ${k.laporan ? `<a class="ld-link" href="${k.laporan}">Lihat laporan kegiatannya →</a>` : ''}
+          </article>`).join('\n          ')
+    : `<div class="ld-empty">Belum ada penggunaan dana yang dicatat. Nota pembelian dan bukti penyerahan akan ditampilkan di sini setelah dana dipakai.</div>`;
+  return `
+    <main style="flex: 1;">
+      <section class="ld">
+        <div class="ld-wrap">
+          <a class="ld-back hv-deeptext" href="/">← Beranda</a>
+          <h1>Rincian Penggunaan Dana</h1>
+          <p class="ld-intro">Setiap rupiah yang dicairkan dari galang dana Kitabisa, ke mana dipakai, beserta nota pembelian dan bukti penyerahannya.</p>
+          ${ringkasanDonasi(false)}
+
+          <h2>Penggunaan dana</h2>
+          ${penggunaan}
+
+          <h2>Pencairan dana</h2>
+          ${pencairan}
+        </div>
+      </section>
     </main>
 `;
 }

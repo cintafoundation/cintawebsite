@@ -122,6 +122,12 @@ const SITE = [
     lastmod: BUILD_DATE, body: pages.titip
   },
   {
+    file: 'laporan-donasi/index.html', url: '/laporan-donasi', nav: 'laporan',
+    title: 'Rincian Penggunaan Dana — Cinta Foundation',
+    description: 'Donasi Jumat Berkah yang terkumpul, dicairkan, dan digunakan, lengkap dengan nota pembelian dan bukti penyerahan.',
+    lastmod: BUILD_DATE, body: pages.laporanDonasi
+  },
+  {
     // TikTok ad landing page — see pages.donasiJumatBerkah().
     file: 'donasi/jumat-berkah/index.html', url: '/donasi/jumat-berkah', landing: true,
     title: 'Jumat Berkah: Seporsi Nasi, Sepenuh Berkah — Cinta Foundation',
