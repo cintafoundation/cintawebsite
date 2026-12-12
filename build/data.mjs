@@ -116,13 +116,13 @@ export const DONASI_KAMPANYE = [
     title: 'Jumat Berkah: Seporsi Nasi, Sepenuh Berkah',
     url: 'https://kitabisa.com/campaign/jumatberkahcintafoundation',
     image: { name: 'kampanye-kitabisa-seporsi-nasi', alt: 'Banner galang dana Jumat Berkah: Seporsi Nasi, Sepenuh Berkah' },
-    terkumpul: 3017000, target: 20000000, donatur: 25, perTanggal: '2026-12-11',
+    terkumpul: 3017000, target: 20000000, donatur: 25, perTanggal: '2026-12-12',
     note: 'Dana dicairkan bertahap untuk Jumat Berkah berikutnya.' },
   { key: 'kitabisa-satu-nasi', kanal: 'Kitabisa', status: 'selesai',
     title: 'Jumat Berkah: Satu Nasi, Jadi Pahala Jariyah',
     url: 'https://kitabisa.com/campaign/berbagicintajumatberkah',
     image: { name: 'kampanye-kitabisa-satu-nasi', alt: 'Banner galang dana Jumat Berkah: Satu Nasi, Jadi Pahala Jariyah' },
-    terkumpul: 1150000, target: 10000000, donatur: 16, perTanggal: '2026-12-11',
+    terkumpul: 1150000, target: 10000000, donatur: 16, perTanggal: '2026-12-12',
     dicairkan: '2026-12-10',
     note: 'Galang dana sudah berakhir. Dana bersih Rp1.064.500 dicairkan seluruhnya pada 10 Desember 2026.' }
 ];
