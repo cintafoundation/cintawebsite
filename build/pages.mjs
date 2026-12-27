@@ -613,6 +613,7 @@ export function laporanDonasi() {
   const penggunaan = keluar.length ? keluar.map((k) => `<article class="ld-card">
             <div class="ld-row"><span class="ld-date">${esc(tanggalID(k.tanggal))}</span><strong class="ld-amt">${rupiah(k.jumlah)}</strong></div>
             <p class="ld-what">${esc(k.item)}</p>
+            ${k.catatan ? `<p class="ld-note">${esc(k.catatan)}</p>` : ''}
             <div class="ld-proof">
               ${k.nota && k.nota.length ? `<div><div class="ld-sub">Nota pembelian</div><div class="ld-thumbs">${k.nota.map((n) => pic(n, 'ld-thumb')).join('')}</div></div>` : ''}
               ${k.penyerahan ? `<div><div class="ld-sub">Bukti penyerahan</div><div class="ld-thumbs">${pic(k.penyerahan, 'ld-thumb')}</div></div>` : ''}

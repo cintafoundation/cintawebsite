@@ -154,7 +154,17 @@ export const DONASI_ALUR = [
       { item: 'Biaya pengelolaan & transport relawan (5%)', jumlah: 53000 },
       { item: 'Sisa untuk Jumat Berkah berikutnya', jumlah: 111500 }
     ],
-    keluar: [],
+    keluar: [
+      { tanggal: '2026-12-11', item: 'Jumat Berkah 11 Desember 2026: 13 paket nasi uduk (Rp20.000 per paket) dan 13 air mineral (Rp3.000 per botol)',
+        jumlah: 299000,
+        catatan: 'Nota warung juga mencantumkan 40 snack tradisional senilai Rp100.000. Snack itu dibayar langsung oleh seorang donatur pada hari yang sama, jadi tidak diambil dari dana Kitabisa.',
+        nota: [
+          { name: 'nota-jb-11des-1', alt: 'Nota Warung Ijo Bu Masnah 11 Desember 2026: 13 paket nasi uduk Rp260.000 dan 40 snack tradisional Rp100.000, dengan dua bukti pembayaran QRIS' },
+          { name: 'nota-jb-11des-2', alt: 'Nota Toko Zahro 11 Desember 2026: 13 air mineral Rp39.000, dengan bukti pembayaran QRIS' }
+        ],
+        penyerahan: { name: 'jumat-berkah-11des-cover', alt: 'Seorang pedagang berdiri di samping gerobaknya sambil memegang paket makanan dari relawan' },
+        laporan: '/laporan/jumat-berkah-11-desember-2026' }
+    ],
     laporan: '/laporan' }
 ];
 
@@ -581,6 +591,42 @@ export const jb27novArticle = {
   ]
 };
 
+// 11 Desember 2026 — DRAFT, locked style like 27 Nov / 13 Nov. First Jumat
+// Berkah paid from the Kitabisa disbursement (nota: 13 nasi uduk Rp260.000 at
+// Warung Ijo Bu Masnah + 13 air mineral Rp39.000 at Toko Zahro = Rp299.000;
+// 40 snack tradisional Rp100.000 paid by a donor that day). Stills from Drive
+// "15. 11 December 2026" footage (SDR); the cleaning worker's name tape is
+// blurred; indoor minimarket/office clips are not used.
+export const jb11desArticle = {
+  layout: 'photo', locked: true, place: 'Mega Kuningan, Jakarta Selatan',
+  blocks: [
+    { isPhoto: true, frame: 'card', name: 'jumat-berkah-11des-cover', w: 720, h: 900, maxW: '640px', eager: true,
+      alt: 'Seorang pedagang berdiri di samping gerobaknya sambil memegang paket makanan dari relawan',
+      caption: 'Seorang pedagang menerima paketnya di samping gerobak.' },
+    P('Jumat, 11 Desember 2026, Jumat Berkah kembali berkeliling di sekitar Mega Kuningan, Jakarta Selatan.'),
+    { isPhoto: true, frame: 'arch', name: 'jumat-berkah-11des-kemas', w: 600, h: 750, maxW: '420px',
+      alt: 'Relawan mengemas nasi kotak dan snack ke dalam kantong plastik',
+      caption: 'Paket disiapkan relawan sebelum berangkat.' },
+    { isAngka: true, value: '13', label: 'paket nasi uduk tersalurkan' },
+    P('Setiap paket berisi nasi uduk dengan satu lauk dan dua sayur, sebotol air mineral, dan snack tradisional. Paket-paket itu sampai ke pedagang di gerobaknya, pengemudi ojek daring, petugas kebersihan, bapak-bapak yang sedang beristirahat di tepi jalan, hingga pekerja di minimarket dan perkantoran sekitar.'),
+    { isPhoto: true, frame: 'card', name: 'jumat-berkah-11des-petugas', w: 600, h: 750, maxW: '460px',
+      alt: 'Petugas kebersihan lanjut usia berseragam biru di tepi lapangan rumput',
+      caption: 'Seorang petugas kebersihan yang kami temui di tepi jalan.' },
+    P('Jumat Berkah kali ini dibiayai dari donasi yang kamu titipkan lewat Kitabisa: Rp299.000 untuk 13 paket nasi uduk dan 13 air mineral. Snack tradisionalnya dibelikan langsung oleh seorang donatur pada hari itu. Nota dan bukti pembayarannya bisa kamu lihat di halaman ', L('Rincian Penggunaan Dana', '/laporan-donasi'), '.'),
+    P('Jumat Berkah berjalan dua pekan sekali sejak Agustus 2025. Terima kasih untuk setiap nama yang ikut menitipkan rezekinya pekan ini. Sampai jumpa di Jumat Berkah berikutnya. Salam.')
+  ],
+  docs: [
+    { name: 'jumat-berkah-11des-dok-1', w: 480, h: 640, alt: 'Isi nasi kotak: nasi uduk, lauk, dan sayur, di samping snack tradisional' },
+    { name: 'jumat-berkah-11des-dok-2', w: 480, h: 640, alt: 'Air mineral, snack tradisional, dan nasi kotak siap dikemas' },
+    { name: 'jumat-berkah-11des-dok-3', w: 480, h: 640, alt: 'Relawan menyiapkan kantong plastik di samping tumpukan nasi kotak' },
+    { name: 'jumat-berkah-11des-dok-4', w: 480, h: 640, alt: 'Seorang pedagang di gerobaknya saat relawan datang membawa paket makanan' },
+    { name: 'jumat-berkah-11des-dok-5', w: 480, h: 640, alt: 'Pengemudi ojek daring di atas motornya saat menerima paket makanan' },
+    { name: 'jumat-berkah-11des-dok-6', w: 480, h: 640, alt: 'Seorang bapak tertawa saat relawan menyerahkan paket makanan' },
+    { name: 'jumat-berkah-11des-dok-7', w: 480, h: 640, alt: 'Dua bapak yang sedang beristirahat di tepi jalan menerima paket makanan' },
+    { name: 'jumat-berkah-11des-dok-8', w: 480, h: 640, alt: 'Seorang bapak berkaus hitam memegang paket makanan di tepi jalan' }
+  ]
+};
+
 // ------------------------------------------------------------ report index
 // `url` null  => no standalone page (report still listed in the archive).
 // Ordered newest first, matching the source's date sort.
@@ -588,6 +634,20 @@ export const jb27novArticle = {
 // entries that have one); leave it out while a report has no final count.
 
 export const REPORTS = [
+  {
+    slug: 'jumat-berkah-11-desember-2026', url: '/laporan/jumat-berkah-11-desember-2026',
+    date: '2026-12-11', category: 'Jumat Berkah', log: { lokasi: 'Mega Kuningan', jumlah: '13 paket' },
+    title: 'Lihat Laporan: Jumat Berkah 11 Desember 2026',
+    heading: 'Jumat Berkah Menyapa Pedagang Gerobak, Pengemudi Ojek, dan Petugas Kebersihan di Mega Kuningan',
+    seoTitle: 'Jumat Berkah 11 Desember 2026 — Laporan | Cinta Foundation',
+    seoDescription: 'Laporan Jumat Berkah 11 Desember 2026: 13 paket nasi uduk dan air mineral dari donasi Kitabisa, dibagikan di sekitar Mega Kuningan, Jakarta Selatan.',
+    preview: 'Laporan Jumat Berkah 11 Desember 2026: 13 paket nasi uduk dan air mineral dari donasi Kitabisa, dibagikan di sekitar Mega Kuningan, Jakarta Selatan.',
+    image: 'jumat-berkah-11des-og.jpg', ogImage: 'jumat-berkah-11des-og.jpg', focus: 'center',
+    alt: 'Seorang pedagang berdiri di samping gerobaknya sambil memegang paket makanan dari relawan',
+    full: true, article: 'jb11des',
+    handover: { name: 'jumat-berkah-11des-cover', w: 720, h: 900,
+      alt: 'Seorang pedagang berdiri di samping gerobaknya sambil memegang paket makanan dari relawan' }
+  },
   {
     slug: 'jumat-berkah-27-november-2026', url: '/laporan/jumat-berkah-27-november-2026',
     date: '2026-11-27', category: 'Jumat Berkah', log: { lokasi: 'Mega Kuningan', jumlah: '13 paket' },
@@ -727,4 +787,4 @@ export const REPORTS = [
   }
 ];
 
-export const ARTICLES = { jb17: jbArticle, jb31: jb31Article, bb: bbArticle, jb28: jb28Article, jb18sep: jb18sepArticle, jb02okt: jb02oktArticle, jb16okt: jb16oktArticle, jb30okt: jb30oktArticle, jb13nov: jb13novArticle, jb14agu: jb14aguArticle, jb27nov: jb27novArticle };
+export const ARTICLES = { jb17: jbArticle, jb31: jb31Article, bb: bbArticle, jb28: jb28Article, jb18sep: jb18sepArticle, jb02okt: jb02oktArticle, jb16okt: jb16oktArticle, jb30okt: jb30oktArticle, jb13nov: jb13novArticle, jb14agu: jb14aguArticle, jb27nov: jb27novArticle, jb11des: jb11desArticle };
