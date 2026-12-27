@@ -37,6 +37,11 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 </script>
 ` : '';
 
+// Cloudflare Pages serves /x/index.html at /x/ and 308-redirects /x to /x/.
+// Canonicals, sitemap and internal links use the final /x/ form so nothing
+// points at a redirect.
+const slash = (u) => (u === '/' || u.endsWith('/') ? u : u + '/');
+
 const ld = (obj) => `<script type="application/ld+json">\n${JSON.stringify(obj, null, 2)}\n</script>\n`;
 
 const ngoSchema = () => ld({
@@ -44,7 +49,7 @@ const ngoSchema = () => ld({
   '@type': 'NGO',
   name: 'Cinta Foundation',
   legalName: 'Yayasan Cinta Negeri Persada',
-  url: `https://${DOMAIN}`,
+  url: `https://${DOMAIN}/`,
   logo: `https://${DOMAIN}/assets/logo-wine.png`,
   slogan: 'Karena Semua Manusia Layak Mendapatkan Cinta',
   description: 'Yayasan yang menerjemahkan cinta menjadi tindakan nyata melalui program Jumat Berkah, Barakah Bazaar, dan Titip Cinta.',
@@ -79,7 +84,7 @@ const articleSchema = (rep) => ld({
   dateModified: rep.date,
   inLanguage: 'id',
   image: `https://${DOMAIN}/assets/${rep.image}`,
-  mainEntityOfPage: { '@type': 'WebPage', '@id': `https://${DOMAIN}${rep.url}` },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': `https://${DOMAIN}${slash(rep.url)}` },
   author: { '@type': 'NGO', name: 'Cinta Foundation' },
   publisher: {
     '@type': 'NGO',
@@ -176,18 +181,24 @@ async function run() {
   const versioned = (html) => html.replace(/(href|src)="\/(css\/site\.css|js\/site\.js|css\/donasi\.css|js\/donasi\.js)"/g,
     (m, attr, f) => `${attr}="/${f}?v=${version[f]}"`);
 
+  // Rewrite internal page links (href="/program", "/laporan/x#y") to the
+  // trailing-slash form. Only paths that are real pages are touched.
+  const PAGE_PATHS = new Set(SITE.map((p) => p.url).filter((u) => u !== '/'));
+  const slashLinks = (html) => html.replace(/href="(\/[^"#?]*)([#?][^"]*)?"/g,
+    (m, p, rest = '') => PAGE_PATHS.has(p) ? `href="${p}/${rest}"` : m);
+
   const problems = [];
 
   for (const p of SITE) {
-    const html = versioned(
+    const html = slashLinks(versioned(
       head({
-        domain: DOMAIN, url: p.url, title: p.title, description: p.description,
+        domain: DOMAIN, url: slash(p.url), title: p.title, description: p.description,
         ogType: p.ogType || 'website', ogImage: p.ogImage, schema: p.schema ? p.schema() : '',
         extraHead: p.extraHead || ''
       }) +
       (p.landing ? landingHeader() : headers(p.nav)) +
       p.body() +
-      (p.landing ? landingFooter('donasi.js') : footer()));
+      (p.landing ? landingFooter('donasi.js') : footer())));
 
     const out = path.join(DIST, p.file);
     await mkdir(path.dirname(out), { recursive: true });
@@ -204,11 +215,24 @@ async function run() {
     if (html.includes('support.js') || html.includes('__bundler/template')) problems.push(`${p.url}: design runtime leaked into output`);
   }
 
+  // 404 page. Cloudflare Pages serves a top-level 404.html with status 404 for
+  // any address that has no file, instead of falling back to the homepage.
+  {
+    let html = slashLinks(versioned(
+      head({
+        domain: DOMAIN, url: '/404', title: 'Halaman tidak ditemukan — Cinta Foundation',
+        description: 'Halaman yang kamu cari tidak ada atau sudah dipindahkan.',
+        extraHead: '<meta name="robots" content="noindex">\n'
+      }) + headers('') + pages.notFound() + footer()));
+    html = html.replace(/<link rel="canonical"[^>]*>\n/, '').replace(/<meta property="og:url"[^>]*>\n/, '');
+    await writeFile(path.join(DIST, '404.html'), html);
+  }
+
   await writeFile(path.join(DIST, 'robots.txt'),
     `User-agent: *\nAllow: /\nSitemap: https://${DOMAIN}/sitemap.xml\n`);
 
   const urls = SITE.filter((p) => !p.landing).map((p) => `  <url>
-    <loc>https://${DOMAIN}${p.url}</loc>
+    <loc>https://${DOMAIN}${slash(p.url)}</loc>
     <lastmod>${p.lastmod}</lastmod>
     <changefreq>monthly</changefreq>
   </url>`).join('\n');

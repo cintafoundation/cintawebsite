@@ -929,6 +929,11 @@
     "h": 514,
     "bytes": 63264
   },
+  "logo-cream-sm.png": {
+    "w": 104,
+    "h": 90,
+    "bytes": 2414
+  },
   "logo-cream.png": {
     "w": 442,
     "h": 384,
@@ -938,6 +943,11 @@
     "w": 96,
     "h": 96,
     "bytes": 1199
+  },
+  "logo-wine-sm.png": {
+    "w": 104,
+    "h": 90,
+    "bytes": 2012
   },
   "logo-wine.png": {
     "w": 442,

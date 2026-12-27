@@ -26,7 +26,9 @@ const PREOPTIMISED = /^(jumat-berkah-\d{2}[a-z]{3}-|jb-slide-\d{2}\.)/;
 // Keep as PNG for transparency.
 // logo-kitabisa.png: Kitabisa app-icon logo (supplied by the owner, 96x96),
 // shown small and rounded on the Kitabisa donation cards.
-const KEEP_PNG = new Set(['logo-cream.png', 'logo-wine.png', 'logo-kitabisa.png']);
+// logo-wine-sm / logo-cream-sm: 104x90 copies for the header and footer, which
+// show the logo 28-38px tall (the full 442x384 files stay for schema/favicon).
+const KEEP_PNG = new Set(['logo-cream.png', 'logo-wine.png', 'logo-kitabisa.png', 'logo-wine-sm.png', 'logo-cream-sm.png']);
 // QRIS codes: recompressed losslessly only — never quantised, resized, or
 // re-encoded lossily, so the scanned payload stays bit-for-bit the original.
 const QRIS = new Set(['qris-code.png', 'qris-cinta-foundation.png']);

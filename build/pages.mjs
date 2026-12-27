@@ -112,7 +112,7 @@ export function beranda() {
         <div style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(52% 46% at 30% 18%, rgba(243,228,232,0.95) 0%, rgba(243,228,232,0) 100%), radial-gradient(30% 30% at 82% 68%, rgba(200,160,99,0.16) 0%, rgba(200,160,99,0) 100%), radial-gradient(26% 30% at 12% 60%, rgba(201,125,144,0.14) 0%, rgba(201,125,144,0) 100%); animation: drift 14s ease-in-out infinite;"></div>
         <div class="hero-grid">
           <div class="hero-copy">
-            <h1 style="font-family: 'Lora', serif; font-weight: 500; font-size: clamp(42px, 5.3vw, 72px); line-height: 1.04; letter-spacing: -0.015em; color: #5E1F39; margin: 0; text-wrap: balance; animation: fadeUp 0.7s ease 0.12s both;">Ada banyak cara<br><em style="font-style: italic; color: #7B2F4D;">mencintai.</em></h1>
+            <h1 style="font-family: 'Lora', serif; font-weight: 500; font-size: clamp(42px, 5.3vw, 72px); line-height: 1.04; letter-spacing: -0.015em; color: #5E1F39; margin: 0; text-wrap: balance; animation: fadeUp 0.7s ease 0.12s both;">Ada banyak cara <br><em style="font-style: italic; color: #7B2F4D;">mencintai.</em></h1>
             <p style="font-family: 'Lora', serif; font-style: italic; font-size: clamp(17px, 1.8vw, 20px); line-height: 1.65; color: #2A1820; max-width: 520px; margin: 0; text-wrap: pretty; animation: fadeUp 0.7s ease 0.24s both;">Di sini, cinta disalurkan dalam bentuk makanan hangat dua pekan sekali di hari Jumat, dukungan dan pemberdayaan anak dan perempuan, serta kepekaan untuk hadir saat dibutuhkan.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; animation: fadeUp 0.7s ease 0.36s both;">
               <a class="as-btn hv-deep hero-btn" href="/titip-cinta" style="font-family: 'Poppins', sans-serif; font-size: 14.5px; font-weight: 500; color: #F7F3EC; background: #7B2F4D; border: 0; padding: 16px 34px; border-radius: 999px; letter-spacing: 0.03em; text-decoration: none; transition: background 0.2s ease;">Titip Cinta →</a>
@@ -1056,5 +1056,24 @@ ${bukti}
 
     <div class="dl-sticky" data-sticky><a class="dl-btn dl-btn-primary" href="#donasi">Donasi Jumat Berkah</a></div>
     <div class="dl-toast" data-toast-el role="status" aria-live="polite"></div>
+`;
+}
+
+// 404 page (dist/404.html). Plain and short: say what happened, offer a way back.
+export function notFound() {
+  return `
+    <main style="flex: 1;">
+      <section style="position: relative; padding: clamp(72px, 10vw, 128px) 32px clamp(88px, 11vw, 130px); overflow: clip;">
+        <div style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 46% at 50% 0%, rgba(243,228,232,0.9) 0%, rgba(243,228,232,0) 100%);"></div>
+        <div style="position: relative; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; align-items: flex-start;">
+          <h1 style="font-family: 'Lora', serif; font-weight: 500; font-size: clamp(36px, 5vw, 54px); line-height: 1.1; letter-spacing: -0.015em; color: #5E1F39; margin: 0; text-wrap: balance;">Halaman ini <em style="font-style: italic; color: #7B2F4D;">tidak ditemukan.</em></h1>
+          <p style="font-weight: 300; font-size: 16.5px; line-height: 1.8; color: #2A1820; margin: 0; text-wrap: pretty;">Alamat yang kamu buka mungkin salah ketik, atau halamannya sudah kami pindahkan.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+            <a class="as-btn hv-deep" href="/" style="font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500; color: #F7F3EC; background: #7B2F4D; padding: 14px 26px; border-radius: 999px; text-decoration: none;">Kembali ke Beranda</a>
+            <a class="as-btn hv-nav" href="/laporan" style="font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500; color: #7B2F4D; background: rgba(243,228,232,0.95); padding: 14px 26px; border-radius: 999px; text-decoration: none;">Lihat Laporan Kegiatan</a>
+          </div>
+        </div>
+      </section>
+    </main>
 `;
 }
