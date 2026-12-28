@@ -239,6 +239,21 @@ async function run() {
   await writeFile(path.join(DIST, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 
+  // Old Wix addresses still in Google's index and in old posts: reports lived
+  // under /news/<slug> and the donation page was /blank. Cloudflare Pages takes
+  // the first matching rule, so exact report paths go before the /news/* catch-all.
+  const reportRules = REPORTS.filter((r) => r.url).flatMap((r) => {
+    const to = slash(r.url);
+    const tail = r.url.split('/').pop();
+    return [...new Set([r.slug, tail])].map((s) => `/news/${s} ${to} 301`);
+  });
+  await writeFile(path.join(DIST, '_redirects'), [
+    '/blank /titip-cinta/ 301',
+    '/news /laporan/ 301',
+    ...reportRules,
+    '/news/* /laporan/ 301',
+  ].join('\n') + '\n');
+
   // Netlify / Vercel / Cloudflare Pages serve /program/index.html at /program
   // out of the box; this only makes the redirect explicit for hosts that ask.
   await writeFile(path.join(DIST, '_headers'),
