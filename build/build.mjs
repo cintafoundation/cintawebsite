@@ -62,7 +62,10 @@ const ngoSchema = () => ld({
     contactType: 'customer support',
     availableLanguage: 'id'
   },
-  sameAs: ['https://www.instagram.com/cinta_foundation/']
+  sameAs: [
+    'https://www.instagram.com/cinta_foundation/',
+    'https://www.tiktok.com/@cinta_foundation'
+  ]
 });
 
 const faqSchema = () => ld({
