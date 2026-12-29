@@ -142,7 +142,7 @@ export function footer() {
         <div style="border-top: 1px solid rgba(200,160,99,0.3); padding-top: 28px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center;">
           <div style="font-family: 'Lora', serif; font-style: italic; font-size: 15px; color: #F3E4E8;">Tak Perlu Banyak Untuk Berbagi.</div>
           <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; font-weight: 300; font-size: 13px; color: #C8A063;"><span>cintafoundation.org</span><span>·</span><a href="https://www.instagram.com/cinta_foundation/" target="_blank" rel="noopener noreferrer" style="color: #C8A063; text-decoration: none;">Instagram @cinta_foundation</a><span>·</span><a href="https://www.tiktok.com/@cinta_foundation" target="_blank" rel="noopener noreferrer" style="color: #C8A063; text-decoration: none;">TikTok @cinta_foundation</a><span>·</span><a href="mailto:admin@cintafoundation.org" style="color: #C8A063; text-decoration: none;">admin@cintafoundation.org</a></div>
-          <div style="font-weight: 300; font-size: 12.5px; color: #C97D90;">© 2026 Yayasan Cinta Negeri Persada (Cinta Foundation)</div>
+          <div style="font-weight: 300; font-size: 12.5px; color: #C97D90;">© 2026 Yayasan Cinta Negri Persada (Cinta Foundation)</div>
         </div>
       </div>
     </div>
@@ -172,7 +172,7 @@ export function landingHeader() {
 export function landingFooter(script) {
   return `
   <footer style="padding: 48px 20px 110px; text-align: center;">
-    <div style="font-weight: 300; font-size: 12px; color: #6B5A60;">© 2026 Yayasan Cinta Negeri Persada · <a href="/" style="color: #7B2F4D; font-weight: 500;">cintafoundation.org</a></div>
+    <div style="font-weight: 300; font-size: 12px; color: #6B5A60;">© 2026 Yayasan Cinta Negri Persada · <a href="/" style="color: #7B2F4D; font-weight: 500;">cintafoundation.org</a></div>
   </footer>
 
 </div>

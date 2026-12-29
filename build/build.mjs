@@ -48,7 +48,7 @@ const ngoSchema = () => ld({
   '@context': 'https://schema.org',
   '@type': 'NGO',
   name: 'Cinta Foundation',
-  legalName: 'Yayasan Cinta Negeri Persada',
+  legalName: 'Yayasan Cinta Negri Persada',
   url: `https://${DOMAIN}/`,
   logo: `https://${DOMAIN}/assets/logo-wine.png`,
   slogan: 'Karena Semua Manusia Layak Mendapatkan Cinta',
@@ -102,7 +102,7 @@ const SITE = [
   {
     file: 'index.html', url: '/', nav: 'beranda',
     title: 'Cinta Foundation — Karena Semua Manusia Layak Mendapatkan Cinta',
-    description: 'Yayasan Cinta Negeri Persada. Lima bahasa cinta yang kami terjemahkan menjadi program nyata: Jumat Berkah, Barakah Bazaar, dan Titip Cinta.',
+    description: 'Yayasan Cinta Negri Persada. Lima bahasa cinta yang kami terjemahkan menjadi program nyata: Jumat Berkah, Barakah Bazaar, dan Titip Cinta.',
     lastmod: BUILD_DATE, schema: ngoSchema, body: pages.beranda
   },
   {
@@ -120,7 +120,7 @@ const SITE = [
   {
     file: 'tentang-kami/index.html', url: '/tentang-kami', nav: 'tentang',
     title: 'Tentang Kami — Cinta Foundation',
-    description: 'Yayasan Cinta Negeri Persada, terdaftar resmi di Kemenkumham. Visi, misi, legalitas, dan pertanyaan yang sering diajukan.',
+    description: 'Yayasan Cinta Negri Persada, terdaftar resmi di Kemenkumham. Visi, misi, legalitas, dan pertanyaan yang sering diajukan.',
     lastmod: BUILD_DATE, schema: faqSchema, body: pages.tentang
   },
   {
@@ -139,7 +139,7 @@ const SITE = [
     // TikTok ad landing page — see pages.donasiJumatBerkah().
     file: 'donasi/jumat-berkah/index.html', url: '/donasi/jumat-berkah', landing: true,
     title: 'Jumat Berkah: Seporsi Nasi, Sepenuh Berkah — Cinta Foundation',
-    description: 'Titip seporsi nasi untuk Jumat Berkah. Donasi via QRIS atau transfer Bank BJB a.n. Yayasan Cinta Negeri Persada, disalurkan sebagai nasi kotak di jalanan Jakarta Selatan.',
+    description: 'Titip seporsi nasi untuk Jumat Berkah. Donasi via QRIS atau transfer Bank BJB a.n. Yayasan Cinta Negri Persada, disalurkan sebagai nasi kotak di jalanan Jakarta Selatan.',
     ogImage: 'donasi-jb-poster.jpg',
     extraHead: '<meta name="robots" content="noindex, follow">\n<link rel="stylesheet" href="/css/donasi.css">\n' +
       tiktokPixel({ content_id: 'jumat-berkah', content_name: 'Donasi Jumat Berkah', content_type: 'product' }),

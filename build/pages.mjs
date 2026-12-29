@@ -232,7 +232,7 @@ export function beranda() {
                 <div style="font-family: 'Poppins', sans-serif; font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #A0793F;">Nomor Rekening</div>
                 <div style="font-family: 'Lora', serif; font-size: clamp(24px, 3vw, 30px); letter-spacing: 0.09em; color: #7B2F4D;">1122888820201</div>
               </div>
-              <div style="font-family: 'Poppins', sans-serif; font-weight: 300; font-size: 14px; line-height: 1.7; color: #2A1820;">a.n. <strong style="font-weight: 500; color: #5E1F39;">Yayasan Cinta Negeri Persada</strong> (Cinta Foundation)</div>
+              <div style="font-family: 'Poppins', sans-serif; font-weight: 300; font-size: 14px; line-height: 1.7; color: #2A1820;">a.n. <strong style="font-weight: 500; color: #5E1F39;">Yayasan Cinta Negri Persada</strong> (Cinta Foundation)</div>
               <button type="button" data-copy-rek="1122888820201" class="hv-fill" style="font-family: 'Poppins', sans-serif; font-size: 13.5px; font-weight: 500; color: #7B2F4D; background: transparent; border: 1.5px solid rgba(123,47,77,0.4); border-radius: 10px; padding: 12px 22px; cursor: pointer; transition: all 0.2s ease;">Salin nomor rekening</button>
             </div>
 
@@ -474,7 +474,7 @@ export function tentang() {
       <section style="padding: 0 20px;">
         <div style="max-width: 1000px; margin: 0 auto; background: #F3E4E8; border: 1px solid rgba(200,160,99,0.35); border-radius: 28px; padding: clamp(40px, 5vw, 60px); display: flex; flex-direction: column; gap: 16px;">
           <div style="font-size: 11.5px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #A0793F;">Legalitas &amp; Keabsahan</div>
-          <p style="font-weight: 300; font-size: 16px; line-height: 1.85; color: #2A1820; margin: 0; text-wrap: pretty;">Cinta Foundation adalah nama publik dari <strong style="font-weight: 500; color: #5E1F39;">Yayasan Cinta Negeri Persada</strong>, yayasan nirlaba yang terdaftar resmi di Indonesia berdasarkan <strong style="font-weight: 500; color: #5E1F39;">SK Menteri Hukum dan HAM No. AHU-0006826.AH.01.04.Tahun 2024</strong> — lengkap dengan akta pendirian dan NPWP. Kami berkomitmen menjalankan setiap program sesuai regulasi yang berlaku, dan melaporkannya secara terbuka lewat halaman Laporan Kegiatan kami.</p>
+          <p style="font-weight: 300; font-size: 16px; line-height: 1.85; color: #2A1820; margin: 0; text-wrap: pretty;">Cinta Foundation adalah nama publik dari <strong style="font-weight: 500; color: #5E1F39;">Yayasan Cinta Negri Persada</strong>, yayasan nirlaba yang terdaftar resmi di Indonesia berdasarkan <strong style="font-weight: 500; color: #5E1F39;">SK Menteri Hukum dan HAM No. AHU-0006826.AH.01.04.Tahun 2024</strong> — lengkap dengan akta pendirian dan NPWP. Kami berkomitmen menjalankan setiap program sesuai regulasi yang berlaku, dan melaporkannya secara terbuka lewat halaman Laporan Kegiatan kami.</p>
         </div>
       </section>
 
@@ -1018,7 +1018,7 @@ ${bukti}
             <div class="dl-bank-name">Bank BJB</div>
             <div class="dl-bank-code">Kode bank <b>110</b> untuk transfer dari bank lain</div>
             <div class="dl-rek">1122888820201</div>
-            <div class="dl-an">a.n. <b>Yayasan Cinta Negeri Persada</b></div>
+            <div class="dl-an">a.n. <b>Yayasan Cinta Negri Persada</b></div>
           </div>
           <button class="dl-btn dl-btn-ghost" type="button" data-copy="1122888820201" data-ttq="ClickButton" data-ttq-label="Salin rekening" data-toast="Nomor rekening disalin">Salin nomor rekening</button>
         </div>
@@ -1048,8 +1048,8 @@ ${bukti}
 
       <section class="dl-block">
         <div class="dl-trust">
-          <b>Yayasan Cinta Negeri Persada</b> (Cinta Foundation) — yayasan resmi terdaftar, SK Kemenkumham No. AHU-0006826.AH.01.04.Tahun 2024.<br>
-          Pastikan kamu hanya berdonasi melalui QRIS <b>Cinta Foundation ID</b> atau rekening BJB <b>a.n. Yayasan Cinta Negeri Persada</b>.
+          <b>Yayasan Cinta Negri Persada</b> (Cinta Foundation) — yayasan resmi terdaftar, SK Kemenkumham No. AHU-0006826.AH.01.04.Tahun 2024.<br>
+          Pastikan kamu hanya berdonasi melalui QRIS <b>Cinta Foundation ID</b> atau rekening BJB <b>a.n. Yayasan Cinta Negri Persada</b>.
         </div>
       </section>
 

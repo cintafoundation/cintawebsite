@@ -68,7 +68,7 @@ export const MISSIONS = [
 
 export const FAQS = [
   { q: 'Apa itu Cinta Foundation?', a: 'Cinta Foundation adalah gerakan sosial yang berfokus pada penyebaran kebaikan melalui program donasi dan pemberdayaan anak-anak dan perempuan — dijalankan lewat lima bahasa cinta sebagai kerangka berpikir kami.' },
-  { q: 'Apakah Cinta Foundation terdaftar secara resmi?', a: 'Ya. Kami beroperasi di bawah Yayasan Cinta Negeri Persada, terdaftar resmi berdasarkan SK Kemenkumham No. AHU-0006826.AH.01.04.Tahun 2024. Kami berkomitmen penuh terhadap transparansi dan pelaporan yang jujur.' },
+  { q: 'Apakah Cinta Foundation terdaftar secara resmi?', a: 'Ya. Kami beroperasi di bawah Yayasan Cinta Negri Persada, terdaftar resmi berdasarkan SK Kemenkumham No. AHU-0006826.AH.01.04.Tahun 2024. Kami berkomitmen penuh terhadap transparansi dan pelaporan yang jujur.' },
   { q: 'Apa itu Bahasa Cinta?', a: 'Kerangka berpikir kami untuk menerjemahkan cinta menjadi tindakan — bukan lima program terpisah. Penjelasan lengkapnya ada di halaman Program.' },
   { q: 'Bagaimana saya tahu donasi saya benar-benar sampai?', a: 'Setiap kegiatan kami catat dan laporkan lewat halaman Laporan Kegiatan. Rekap kuantitatifnya sedang kami susun dari catatan lapangan agar akurat sebelum ditayangkan.' },
   { q: 'Bagaimana saya bisa terlibat selain berdonasi?', a: 'Kalau punya keahlian atau komunitas yang ingin berkolaborasi, hubungi kami di admin@cintafoundation.org. Program relawan sedang kami siapkan.' }
